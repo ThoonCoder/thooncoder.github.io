@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Guilherme Carvalho Dos Santos — By Thoon</title>
+<meta name="description" content="Sócio-proprietário da By Thoon. Sistemas de gestão da qualidade, ERP e produtos digitais local-first em React, TypeScript e Firebase." />
+<meta name="author" content="Guilherme Carvalho Dos Santos" />
+<link rel="canonical" href="https://thooncoder.github.io/" />
+<meta name="theme-color" content="#0A6B5C" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0B1211" media="(prefers-color-scheme: dark)" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="By Thoon" />
+<meta property="og:url" content="https://thooncoder.github.io/" />
+<meta property="og:title" content="Guilherme Carvalho Dos Santos — By Thoon" />
+<meta property="og:description" content="Sistemas de gestão da qualidade, ERP e produtos digitais local-first em React, TypeScript e Firebase." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Guilherme Carvalho Dos Santos — By Thoon" />
+<meta name="twitter:description" content="Sistemas de gestão da qualidade, ERP e produtos digitais local-first em React, TypeScript e Firebase." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A6B5C'/%3E%3Cpath d='M6 40c7-9 14-9 21 0s14 9 21 0 10-6 10-6' fill='none' stroke='%23FBFCFC' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<style>
+  :root {
+    --ground:     #F0F3F2;
+    --surface:    #FBFCFC;
+    --surface-2:  #E7ECEA;
+    --ink:        #0E1A18;
+    --ink-soft:   #566663;
+    --ink-faint:  #879894;
+    --line:       #CFD8D5;
+    --line-soft:  #DFE6E4;
+    --accent:     #0A6B5C;
+    --accent-ink: #FBFCFC;
+    --signal:     #C2681A;
+
+    --display: Candara, "Gill Sans Nova", "Gill Sans", Optima, "Segoe UI", system-ui, sans-serif;
+    --body:    Corbel, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --mono:    Consolas, "SF Mono", ui-monospace, "Roboto Mono", "Courier New", monospace;
+
+    --rail: 148px;
+    --gut: 40px;
+    --maxw: 1120px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:     #0B1211;
+      --surface:    #131C1A;
+      --surface-2:  #1A2523;
+      --ink:        #E6EDEB;
+      --ink-soft:   #93A6A2;
+      --ink-faint:  #6A7B77;
+      --line:       #24322F;
+      --line-soft:  #1C2725;
+      --accent:     #3FBFA5;
+      --accent-ink: #06110F;
+      --signal:     #E8933D;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:     #0B1211;
+    --surface:    #131C1A;
+    --surface-2:  #1A2523;
+    --ink:        #E6EDEB;
+    --ink-soft:   #93A6A2;
+    --ink-faint:  #6A7B77;
+    --line:       #24322F;
+    --line-soft:  #1C2725;
+    --accent:     #3FBFA5;
+    --accent-ink: #06110F;
+    --signal:     #E8933D;
+  }
+
+  :root[data-theme="light"] {
+    --ground:     #F0F3F2;
+    --surface:    #FBFCFC;
+    --surface-2:  #E7ECEA;
+    --ink:        #0E1A18;
+    --ink-soft:   #566663;
+    --ink-faint:  #879894;
+    --line:       #CFD8D5;
+    --line-soft:  #DFE6E4;
+    --accent:     #0A6B5C;
+    --accent-ink: #FBFCFC;
+    --signal:     #C2681A;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---- Measured grid: mono label rail + content ---- */
+  .band {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: var(--gut);
+    padding: 74px 0;
+    border-top: 1px solid var(--line);
+  }
+  .band:first-of-type { border-top: none; }
+
+  .rail {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 6px;
+  }
+  .rail b {
+    display: block;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .rail span {
+    display: block;
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .col { min-width: 0; }
+
+  /* ---- Type scale ---- */
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.018em;
+  }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.3rem); line-height: 1.02; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.12; }
+  h3 { font-size: 1.12rem; line-height: 1.3; letter-spacing: -0.008em; }
+
+  p { margin: 0 0 1em; max-width: 63ch; }
+  p:last-child { margin-bottom: 0; }
+  .lede { font-size: 1.17rem; color: var(--ink-soft); }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    position: relative;
+    padding: 96px 0 78px;
+    overflow: hidden;
+  }
+  #tide {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 190px;
+    display: block;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .role {
+    font-family: var(--display);
+    font-size: clamp(1.1rem, 2.3vw, 1.42rem);
+    color: var(--accent);
+    margin: 20px 0 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .hero .lede { max-width: 58ch; }
+
+  /* ---- Metrics readout ---- */
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  .readout div {
+    background: var(--surface);
+    padding: 18px 20px 16px;
+  }
+  .readout dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 8px;
+  }
+  .readout dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.92rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout dd small {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--signal);
+    margin-left: 3px;
+  }
+
+  /* ---- Project spec rows ---- */
+  .spec { border-top: 1px solid var(--line-soft); }
+  .spec:first-child { border-top: 1px solid var(--line); }
+
+  .row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    gap: 26px;
+    align-items: baseline;
+    padding: 24px 0;
+  }
+
+  .code {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    padding-top: 5px;
+    white-space: nowrap;
+  }
+
+  .row h3 { margin-bottom: 7px; }
+  .row p {
+    color: var(--ink-soft);
+    font-size: 0.965rem;
+    margin: 0 0 12px;
+    max-width: 60ch;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+  }
+  .chips span {
+    color: var(--ink-faint);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  .flag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-top: 6px;
+    text-align: right;
+  }
+  .flag i { font-style: normal; display: block; color: var(--ink-faint); }
+  .flag a { display: block; }
+  .flag .live { color: var(--signal); }
+
+  /* ---- Principles ---- */
+  .tenets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 34px 40px;
+    margin: 0;
+    padding: 0;
+  }
+  .tenets h3 {
+    padding-top: 13px;
+    border-top: 2px solid var(--accent);
+    margin-bottom: 8px;
+  }
+  .tenets p { font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+
+  /* ---- Stack ---- */
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .stack span {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 6px 11px;
+  }
+  .stack span.key {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---- Contact ---- */
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    font-family: var(--mono);
+    font-size: 13px;
+    margin-top: 26px;
+  }
+  .contact div { min-width: 0; }
+  .contact dt {
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+  .contact dd { margin: 0; word-break: break-word; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 60px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 800px) {
+    body { font-size: 16px; }
+    .band {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 52px 0;
+    }
+    .rail { padding-top: 0; }
+    .rail b { display: inline; }
+    .rail span { display: inline; margin-left: 10px; }
+    .row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 22px 0;
+    }
+    .code { padding-top: 0; }
+    .flag { text-align: left; padding-top: 0; }
+    .flag i, .flag a { display: inline; margin-right: 14px; }
+    .hero { padding: 62px 0 54px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ---- Theme switch (this page hosts its own) ---- */
+  .theme {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .theme:hover { color: var(--accent); border-color: var(--accent); }
+  .theme::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    background: linear-gradient(to right, currentColor 0 50%, transparent 50% 100%);
+  }
+  @media (max-width: 800px) {
+    .theme { top: 10px; right: 10px; padding: 6px 10px; }
+  }
+  @media print {
+    .theme { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme" type="button" id="themeBtn" aria-live="polite">
+  <span id="themeLabel">Tema</span>
+</button>
+
+<script>
+  /* Runs before the page paints, so a stored choice never flashes the other theme. */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeBtn");
+    var label = document.getElementById("themeLabel");
+    var store = null;
+
+    try { store = localStorage.getItem("tema"); } catch (e) { store = null; }
+    if (store === "dark" || store === "light") root.setAttribute("data-theme", store);
+
+    function current() {
+      var set = root.getAttribute("data-theme");
+      if (set) return set;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    function paint() {
+      var now = current();
+      label.textContent = now === "dark" ? "Claro" : "Escuro";
+      btn.setAttribute("aria-label", now === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro");
+    }
+
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("tema", next); } catch (e) { /* modo privado */ }
+      paint();
+    });
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
+    paint();
+  })();
+</script>
+
+<div class="hero">
+  <canvas id="tide" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">By Thoon · Sistemas de gestão e produtos digitais</p>
+    <h1>Guilherme Carvalho<br />Dos Santos</h1>
+    <p class="role">Sócio-proprietário da By Thoon · Desenvolvedor de sistemas</p>
+    <p class="lede">
+      Construo software de gestão que roda no dispositivo de quem usa. Duas frentes:
+      os produtos da By Thoon — as linhas ThoonDaily e ThoonSports — e sistemas sob medida
+      para operações de transporte, qualidade e varejo automotivo.
+    </p>
+
+    <dl class="readout">
+      <div>
+        <dt>Repositórios</dt>
+        <dd>16</dd>
+      </div>
+      <div>
+        <dt>Maior sistema</dt>
+        <dd>16,5<small>k linhas</small></dd>
+      </div>
+      <div>
+        <dt>Módulos no SGQ</dt>
+        <dd>13</dd>
+      </div>
+      <div>
+        <dt>Produtos By Thoon</dt>
+        <dd>5</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="band">
+    <div class="rail"><b>01</b><span>Perfil</span></div>
+    <div class="col">
+      <h2>Domínio antes do código</h2>
+      <p>
+        Trabalho dentro da operação que o software atende. No transporte, isso significa
+        conhecer o fluxo de CT-e, romaneio, CIOT e despesa de viagem antes de desenhar a tela.
+        Na qualidade, significa modelar não conformidade, plano de ação, auditoria e matriz de
+        risco segundo a ISO 9001 — não como campos genéricos de formulário.
+      </p>
+      <p>
+        É essa proximidade que permite entregar sistemas que a equipe adota sem treinamento
+        longo: o vocabulário da tela já é o vocabulário do trabalho.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="rail"><b>02</b><span>By Thoon</span></div>
+    <div class="col">
+      <h2>Produtos</h2>
+      <p class="lede" style="margin-bottom: 34px">
+        Aplicações próprias da By Thoon, distribuídas em duas linhas. Todas guardam os dados
+        no aparelho do usuário — sem conta, sem servidor, sem rastreamento.
+      </p>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">T-FIN</div>
+          <div>
+            <h3>T-Finance</h3>
+            <p>
+              Gestão financeira pessoal: saldo do mês, contas fixas com alerta de vencimento,
+              metas com cálculo de aporte, simulador de juros compostos e uma área de dívidas
+              protegida por PIN. Multiperfil, com exportação em JSON e CSV.
+            </p>
+            <div class="chips">
+              <span>ThoonDaily</span><span>JavaScript</span><span>localStorage</span><span>Mobile-first</span>
+            </div>
+          </div>
+          <div class="flag">
+            <a class="live" href="https://thooncoder.github.io/t-finance/">Ao vivo ↗</a>
+            <a href="https://github.com/ThoonCoder/t-finance">Código</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">T-TRN</div>
+          <div>
+            <h3>T-Training</h3>
+            <p>
+              Musculação, cardio e nutrição. Monta o plano por objetivo e frequência, executa o
+              treino um exercício por vez com carga anterior pré-preenchida e detecção de recordes,
+              e calcula TMB/TDEE com distribuição de macros. Gamificação com 25 medalhas e mapa de
+              consistência anual.
+            </p>
+            <div class="chips">
+              <span>ThoonSports</span><span>JavaScript ES2020</span><span>Chart.js</span><span>Offline-first</span>
+            </div>
+          </div>
+          <div class="flag">
+            <a href="https://github.com/ThoonCoder/fitness-app-refactor">Código</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">T-STK</div>
+          <div>
+            <h3>T-Stack</h3>
+            <p>Organização e acompanhamento pessoal da rotina. Aplicação de arquivo único, sem etapa de build.</p>
+            <div class="chips"><span>ThoonDaily</span><span>HTML/CSS/JS</span></div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">T-PLN</div>
+          <div>
+            <h3>MeuPlanner</h3>
+            <p>Planner de estudos com organização por matéria e acompanhamento de progresso.</p>
+            <div class="chips"><span>ThoonDaily</span><span>HTML/CSS/JS</span></div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">T-TEN</div>
+          <div>
+            <h3>T-Tênis</h3>
+            <p>Sistema de treinamento progressivo para tenistas em formação, com evolução por nível.</p>
+            <div class="chips"><span>ThoonSports</span><span>HTML/CSS/JS</span></div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="rail"><b>03</b><span>Sob medida</span></div>
+    <div class="col">
+      <h2>Sistemas corporativos</h2>
+      <p class="lede" style="margin-bottom: 34px">
+        Plataformas desenvolvidas para operações reais — transportadora e varejo automotivo —
+        em produção com equipes usando diariamente.
+      </p>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">SGQ</div>
+          <div>
+            <h3>Maré SGQ — Sistema de Gestão da Qualidade</h3>
+            <p>
+              Plataforma ISO 9001 com 13 módulos: não conformidades com tratativa e encerramento,
+              planos de ação, auditorias com checklist pontuado e evidência fotográfica, indicadores
+              com meta e semáforo, Pareto de causas, matriz de risco com mapa de calor, controle de
+              documentos com versão e assinatura eletrônica, treinamentos com certificado e reciclagem,
+              avaliação de fornecedores, tratativa de clientes, agenda da qualidade e quadro kanban.
+              Cerca de 16.500 linhas de TypeScript.
+            </p>
+            <div class="chips">
+              <span>React 19</span><span>TypeScript</span><span>Vite</span><span>Zustand</span><span>Tailwind v4</span><span>Recharts</span><span>IndexedDB</span>
+            </div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">ERP</div>
+          <div>
+            <h3>MJR Imports — ERP</h3>
+            <p>
+              Sistema de gestão para oficina automotiva: ordens de serviço em quadro arrastável,
+              relatórios em PDF, exportação para Excel, gráficos operacionais e notificações push.
+            </p>
+            <div class="chips">
+              <span>React 18</span><span>Firebase</span><span>Firestore</span><span>dnd-kit</span><span>jsPDF</span><span>SheetJS</span><span>Framer Motion</span>
+            </div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">WEB</div>
+          <div>
+            <h3>Site Maré Transportes</h3>
+            <p>
+              Site institucional multilíngue com módulo de rastreio de cargas integrado à API da
+              Brudam — autenticação JWT e consulta de nota fiscal por CNPJ.
+            </p>
+            <div class="chips"><span>HTML/CSS/JS</span><span>PHP</span><span>API REST</span><span>JWT</span></div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">OPS</div>
+          <div>
+            <h3>Maré Transportes — Pedágios e Despesas</h3>
+            <p>
+              Aplicação para registro de pedágios, estacionamentos e despesas de viagem pelos
+              motoristas, com autenticação por e-mail e sincronização em nuvem.
+            </p>
+            <div class="chips"><span>Firebase Auth</span><span>Firestore</span><span>Cloud Functions</span></div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">RDV</div>
+          <div>
+            <h3>Sistema RDV</h3>
+            <p>
+              Preenchimento e emissão do Relatório de Despesa de Viagem, substituindo o processo
+              em planilha por um formulário validado.
+            </p>
+            <div class="chips"><span>HTML/CSS/JS</span><span>Sem build</span></div>
+          </div>
+          <div class="flag"><i>Privado</i></div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <div class="code">MJR</div>
+          <div>
+            <h3>MJR Imports — Site institucional</h3>
+            <p>Presença digital da oficina automotiva, com apresentação de serviços e captação de contato.</p>
+            <div class="chips"><span>Next.js</span><span>TypeScript</span><span>CSS</span></div>
+          </div>
+          <div class="flag">
+            <a href="https://github.com/ThoonCoder/mjr-imports-site">Código</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="rail"><b>04</b><span>Método</span></div>
+    <div class="col">
+      <h2>Como construo</h2>
+      <div class="tenets">
+        <div>
+          <h3>Local-first</h3>
+          <p>
+            Os dados moram no dispositivo — <code>localStorage</code> ou IndexedDB. O app abre
+            instantâneo, funciona sem rede e nada trafega sem necessidade.
+          </p>
+        </div>
+        <div>
+          <h3>Build só quando paga</h3>
+          <p>
+            T-Finance e T-Training rodam com duplo clique no HTML e publicam arrastando a pasta.
+            Onde a complexidade justifica, entra React com TypeScript e Vite.
+          </p>
+        </div>
+        <div>
+          <h3>Mobile antes de desktop</h3>
+          <p>
+            Motorista, instrutor e auditor usam celular em pé, no pátio. A tela pequena é o caso
+            principal, não a adaptação.
+          </p>
+        </div>
+        <div>
+          <h3>Estado explícito</h3>
+          <p>
+            Zustand com stores por domínio e camada de repositório separada da interface. A regra
+            de negócio fica testável e longe do componente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="rail"><b>05</b><span>Stack</span></div>
+    <div class="col">
+      <h2>Tecnologias</h2>
+      <p class="lede" style="margin-bottom: 28px">Em destaque, o que uso com mais frequência.</p>
+      <div class="stack">
+        <span class="key">React 19</span>
+        <span class="key">TypeScript</span>
+        <span class="key">Vite</span>
+        <span class="key">Zustand</span>
+        <span class="key">Tailwind CSS</span>
+        <span class="key">Firebase</span>
+        <span>Next.js</span>
+        <span>React Router</span>
+        <span>Recharts</span>
+        <span>Chart.js</span>
+        <span>Firestore</span>
+        <span>Cloud Functions</span>
+        <span>IndexedDB</span>
+        <span>localStorage</span>
+        <span>date-fns</span>
+        <span>Framer Motion</span>
+        <span>dnd-kit</span>
+        <span>jsPDF</span>
+        <span>SheetJS</span>
+        <span>PHP</span>
+        <span>API REST</span>
+        <span>Git</span>
+        <span>Oxlint</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="rail"><b>06</b><span>Contato</span></div>
+    <div class="col">
+      <h2>Vamos conversar</h2>
+      <p>
+        Aberto a projetos de sistemas de gestão, integrações com APIs de logística e
+        desenvolvimento de produtos digitais.
+      </p>
+      <dl class="contact">
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href="mailto:contact.guilhermecsantoss@gmail.com">contact.guilhermecsantoss@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/ThoonCoder">github.com/ThoonCoder</a></dd>
+        </div>
+        <div>
+          <dt>Empresa</dt>
+          <dd>By Thoon</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">Guilherme Carvalho Dos Santos · By Thoon</div>
+</footer>
+
+<script>
+  (function () {
+    var canvas = document.getElementById("tide");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var w = 0, h = 0, t = 0, raf = null;
+
+    function tone(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /* A control chart read as a tide: centre line, tolerance band, measured trace. */
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      var accent = tone("--accent") || "#0A6B5C";
+      var line = tone("--line") || "#CFD8D5";
+      var mid = h * 0.6;
+      var band = h * 0.17;
+
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 5]);
+      [mid - band, mid + band].forEach(function (y) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(w, mid);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      var pts = [];
+      for (var x = 0; x <= w; x += 4) {
+        var p = x / Math.max(w, 1);
+        var y =
+          mid +
+          Math.sin(p * 5.2 + t) * band * 0.62 +
+          Math.sin(p * 11.7 - t * 1.35) * band * 0.24 +
+          Math.sin(p * 2.1 + t * 0.55) * band * 0.3;
+        pts.push([x, y]);
+      }
+
+      var fill = ctx.createLinearGradient(0, mid - band, 0, h);
+      fill.addColorStop(0, accent);
+      fill.addColorStop(1, "transparent");
+      ctx.globalAlpha = 0.1;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      pts.forEach(function (pt) { ctx.lineTo(pt[0], pt[1]); });
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      pts.forEach(function (pt, i) {
+        if (i === 0) ctx.moveTo(pt[0], pt[1]);
+        else ctx.lineTo(pt[0], pt[1]);
+      });
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    function loop() {
+      t += 0.006;
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      size();
+      if (reduce) { draw(); return; }
+      if (raf) cancelAnimationFrame(raf);
+      loop();
+    }
+
+    window.addEventListener("resize", function () { size(); draw(); });
+    new MutationObserver(draw).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"]
+    });
+    start();
+  })();
+</script>
+
+</body>
+</html>
